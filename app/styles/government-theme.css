@@ -1,0 +1,197 @@
+/* 政府平台主题样式 - 基于PRD文档设计规范 */
+
+:root {
+  /* 政府红主题色 - 基于图片色彩系统 */
+  --gov-primary: #dc2626;        /* red-600 */
+  --gov-primary-light: #ef4444;   /* red-500 */
+  --gov-primary-dark: #b91c1c;    /* red-700 */
+  
+  /* 完整的红色色彩系统 */
+  --gov-red-50: #fef2f2;
+  --gov-red-100: #fee2e2;
+  --gov-red-200: #fecaca;
+  --gov-red-300: #fca5a5;
+  --gov-red-400: #f87171;
+  --gov-red-500: #ef4444;
+  --gov-red-600: #dc2626;
+  --gov-red-700: #b91c1c;
+  --gov-red-800: #991b1b;
+  --gov-red-900: #7f1d1d;
+  --gov-red-950: #450a0a;
+  
+  /* 辅助色彩 */
+  --gov-secondary: #64748b;
+  --gov-success: #059669;
+  --gov-warning: #d97706;
+  --gov-error: #dc2626;
+  --gov-info: #0891b2;
+  
+  /* 中性色 */
+  --gov-gray-50: #f8fafc;
+  --gov-gray-100: #f1f5f9;
+  --gov-gray-200: #e2e8f0;
+  --gov-gray-300: #cbd5e1;
+  --gov-gray-400: #94a3b8;
+  --gov-gray-500: #64748b;
+  --gov-gray-600: #475569;
+  --gov-gray-700: #334155;
+  --gov-gray-800: #1e293b;
+  --gov-gray-900: #0f172a;
+  
+  /* 字体系统 */
+  --gov-font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --gov-font-size-xs: 0.75rem;
+  --gov-font-size-sm: 0.875rem;
+  --gov-font-size-base: 1rem;
+  --gov-font-size-lg: 1.125rem;
+  --gov-font-size-xl: 1.25rem;
+  --gov-font-size-2xl: 1.5rem;
+  --gov-font-size-3xl: 1.875rem;
+  --gov-font-size-4xl: 2.25rem;
+  
+  /* 字重 */
+  --gov-font-weight-normal: 400;
+  --gov-font-weight-medium: 500;
+  --gov-font-weight-semibold: 600;
+  --gov-font-weight-bold: 700;
+  
+  /* 间距系统 */
+  --gov-spacing-1: 0.25rem;
+  --gov-spacing-2: 0.5rem;
+  --gov-spacing-3: 0.75rem;
+  --gov-spacing-4: 1rem;
+  --gov-spacing-5: 1.25rem;
+  --gov-spacing-6: 1.5rem;
+  --gov-spacing-8: 2rem;
+  --gov-spacing-10: 2.5rem;
+  --gov-spacing-12: 3rem;
+  --gov-spacing-16: 4rem;
+  --gov-spacing-20: 5rem;
+  --gov-spacing-24: 6rem;
+  
+  /* 圆角 */
+  --gov-radius-sm: 0.125rem;
+  --gov-radius: 0.25rem;
+  --gov-radius-md: 0.375rem;
+  --gov-radius-lg: 0.5rem;
+  --gov-radius-xl: 0.75rem;
+  --gov-radius-2xl: 1rem;
+  
+  /* 阴影 */
+  --gov-shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --gov-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  --gov-shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --gov-shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --gov-shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+}
+
+/* 暗色模式 */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --gov-primary: #ef4444;        /* red-500 */
+    --gov-primary-light: #f87171;   /* red-400 */
+    --gov-primary-dark: #dc2626;    /* red-600 */
+    
+    /* 暗色模式红色系统 */
+    --gov-red-50: #450a0a;
+    --gov-red-100: #7f1d1d;
+    --gov-red-200: #991b1b;
+    --gov-red-300: #b91c1c;
+    --gov-red-400: #dc2626;
+    --gov-red-500: #ef4444;
+    --gov-red-600: #f87171;
+    --gov-red-700: #fca5a5;
+    --gov-red-800: #fecaca;
+    --gov-red-900: #fee2e2;
+    --gov-red-950: #fef2f2;
+    
+    --gov-gray-50: #0f172a;
+    --gov-gray-100: #1e293b;
+    --gov-gray-200: #334155;
+    --gov-gray-300: #475569;
+    --gov-gray-400: #64748b;
+    --gov-gray-500: #94a3b8;
+    --gov-gray-600: #cbd5e1;
+    --gov-gray-700: #e2e8f0;
+    --gov-gray-800: #f1f5f9;
+    --gov-gray-900: #f8fafc;
+  }
+}
+
+/* 政府平台专用样式类 */
+.gov-container {
+  @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+}
+
+.gov-card {
+  @apply bg-white rounded-lg shadow-sm border border-gray-200;
+}
+
+.gov-button-primary {
+  @apply bg-[--gov-primary] hover:bg-[--gov-primary-dark] text-white font-medium px-4 py-2 rounded-md transition-colors;
+}
+
+.gov-button-secondary {
+  @apply bg-gray-100 hover:bg-gray-200 text-gray-700 font-medium px-4 py-2 rounded-md transition-colors;
+}
+
+.gov-header {
+  @apply bg-[--gov-primary] text-white shadow-lg;
+}
+
+.gov-nav-item {
+  @apply text-red-100 hover:text-white hover:bg-[--gov-red-700] px-3 py-2 rounded-md text-sm font-medium transition-colors;
+}
+
+.gov-nav-item-active {
+  @apply text-white bg-[--gov-red-700] px-3 py-2 rounded-md text-sm font-medium;
+}
+
+.gov-status-badge {
+  @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+}
+
+.gov-status-success {
+  @apply bg-green-100 text-green-800;
+}
+
+.gov-status-warning {
+  @apply bg-yellow-100 text-yellow-800;
+}
+
+.gov-status-error {
+  @apply bg-red-100 text-red-800;
+}
+
+.gov-status-info {
+  @apply bg-blue-100 text-blue-800;
+}
+
+/* 红色主题专用样式 */
+.gov-red-button {
+  @apply bg-[--gov-red-600] hover:bg-[--gov-red-700] text-white font-medium px-4 py-2 rounded-md transition-colors;
+}
+
+.gov-red-button-outline {
+  @apply border border-[--gov-red-600] text-[--gov-red-600] hover:bg-[--gov-red-50] font-medium px-4 py-2 rounded-md transition-colors;
+}
+
+.gov-red-card {
+  @apply border border-[--gov-red-200] bg-[--gov-red-50]/30;
+}
+
+.gov-red-header {
+  @apply bg-gradient-to-r from-[--gov-red-600] to-[--gov-red-700] text-white;
+}
+
+.gov-red-text {
+  @apply text-[--gov-red-700];
+}
+
+.gov-red-bg-light {
+  @apply bg-[--gov-red-50];
+}
+
+.gov-red-bg-dark {
+  @apply bg-[--gov-red-100];
+}

@@ -68,10 +68,10 @@ export default function ContentCommerce() {
       <div className="flex items-center justify-between">
         <h1 className="text-2xl font-bold text-gray-900">内容商务中心</h1>
         <div className="flex items-center space-x-4">
-          <button className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">
+          <button className="bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700 transition-colors">
             新建内容
           </button>
-          <button className="border border-gray-300 px-4 py-2 rounded-lg hover:bg-gray-50">
+          <button className="border border-red-200 text-red-700 px-4 py-2 rounded-lg hover:bg-red-50 transition-colors">
             数据分析
           </button>
         </div>
@@ -148,13 +148,13 @@ export default function ContentCommerce() {
                 <input
                   type="text"
                   placeholder="搜索内容..."
-                  className="pl-10 pr-4 py-2 border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="pl-10 pr-4 py-2 border border-red-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-red-500"
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
                 />
               </div>
               <select
-                className="px-3 py-2 border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="px-3 py-2 border border-red-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-red-500"
                 value={filterType}
                 onChange={(e) => setFilterType(e.target.value)}
               >

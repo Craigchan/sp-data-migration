@@ -70,10 +70,10 @@ export default function FinanceSettlement() {
       <div className="flex items-center justify-between">
         <h1 className="text-2xl font-bold text-gray-900">财务结算中心</h1>
         <div className="flex items-center space-x-4">
-          <button className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">
+          <button className="bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700 transition-colors">
             新建结算
           </button>
-          <button className="border border-gray-300 px-4 py-2 rounded-lg hover:bg-gray-50 flex items-center space-x-2">
+          <button className="border border-red-200 text-red-700 px-4 py-2 rounded-lg hover:bg-red-50 flex items-center space-x-2 transition-colors">
             <Download className="w-4 h-4" />
             <span>导出报表</span>
           </button>

@@ -37,7 +37,7 @@ const policyData = [
   }
 ];
 
-const statusColors = {
+const statusColors: Record<string, string> = {
   '执行中': 'bg-green-100 text-green-800',
   '筹备中': 'bg-yellow-100 text-yellow-800',
   '已结束': 'bg-gray-100 text-gray-800'
@@ -59,7 +59,7 @@ export default function PolicyDesign() {
       {/* Header */}
       <div className="flex items-center justify-between">
         <h1 className="text-2xl font-bold text-gray-900">政策设计中心</h1>
-        <button className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 flex items-center space-x-2">
+        <button className="bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700 flex items-center space-x-2 transition-colors">
           <Plus className="w-4 h-4" />
           <span>新建政策</span>
         </button>
@@ -73,13 +73,13 @@ export default function PolicyDesign() {
             <input
               type="text"
               placeholder="搜索政策..."
-              className="w-full pl-10 pr-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full pl-10 pr-4 py-2 border border-red-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
             />
           </div>
           <select
-            className="px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="px-3 py-2 border border-red-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500"
             value={filterType}
             onChange={(e) => setFilterType(e.target.value)}
           >
@@ -88,7 +88,7 @@ export default function PolicyDesign() {
             <option value="旅游补贴">旅游补贴</option>
             <option value="环保补贴">环保补贴</option>
           </select>
-          <button className="px-4 py-2 border rounded-lg hover:bg-gray-50 flex items-center space-x-2">
+          <button className="px-4 py-2 border border-red-200 text-red-700 rounded-lg hover:bg-red-50 flex items-center space-x-2 transition-colors">
             <Filter className="w-4 h-4" />
             <span>筛选</span>
           </button>
@@ -135,13 +135,13 @@ export default function PolicyDesign() {
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap text-sm font-medium">
                     <div className="flex items-center space-x-2">
-                      <button className="text-blue-600 hover:text-blue-900">
+                      <button className="text-red-600 hover:text-red-700">
                         <Eye className="w-4 h-4" />
                       </button>
-                      <button className="text-green-600 hover:text-green-900">
+                      <button className="text-green-600 hover:text-green-700">
                         <Edit className="w-4 h-4" />
                       </button>
-                      <button className="text-red-600 hover:text-red-900">
+                      <button className="text-red-600 hover:text-red-700">
                         <Trash2 className="w-4 h-4" />
                       </button>
                     </div>
@@ -158,19 +158,19 @@ export default function PolicyDesign() {
         <div className="bg-white p-6 rounded-lg shadow-sm border">
           <h3 className="text-lg font-semibold mb-4">政策模板</h3>
           <p className="text-gray-600 mb-4">使用预设模板快速创建政策</p>
-          <button className="text-blue-600 hover:text-blue-700 font-medium">查看模板 →</button>
+          <button className="text-red-600 hover:text-red-700 font-medium">查看模板 →</button>
         </div>
         
         <div className="bg-white p-6 rounded-lg shadow-sm border">
           <h3 className="text-lg font-semibold mb-4">效果评估</h3>
           <p className="text-gray-600 mb-4">分析政策执行效果</p>
-          <button className="text-blue-600 hover:text-blue-700 font-medium">查看报告 →</button>
+          <button className="text-red-600 hover:text-red-700 font-medium">查看报告 →</button>
         </div>
         
         <div className="bg-white p-6 rounded-lg shadow-sm border">
           <h3 className="text-lg font-semibold mb-4">数据导出</h3>
           <p className="text-gray-600 mb-4">导出政策相关数据</p>
-          <button className="text-blue-600 hover:text-blue-700 font-medium flex items-center space-x-2">
+          <button className="text-red-600 hover:text-red-700 font-medium flex items-center space-x-2">
             <Download className="w-4 h-4" />
             <span>导出数据</span>
           </button>
