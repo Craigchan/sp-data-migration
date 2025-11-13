@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Layout Test - 苏新消费数据中枢平台</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .sidebar-fix {
+            flex-shrink: 0;
+        }
+        .text-truncate {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        /* Responsive breakpoints test */
+        @media (max-width: 768px) {
+            .sidebar-collapsed {
+                width: 4rem !important;
+            }
+            .sidebar-expanded {
+                width: 16rem !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+    <div class="min-h-screen flex">
+        <!-- Responsive Sidebar -->
+        <div class="bg-white shadow-lg sidebar-fix sidebar-expanded w-64 transition-all duration-300" id="sidebar">
+            <div class="p-4">
+                <div class="flex items-center justify-between mb-8">
+                    <h1 class="text-xl font-bold text-blue-600 text-truncate" id="sidebar-title">苏新消费数据中枢</h1>
+                    <button class="p-2 rounded-lg hover:bg-gray-100 flex-shrink-0" onclick="toggleSidebar()">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+                
+                <nav class="space-y-2">
+                    <div class="flex items-center p-3 rounded-lg bg-blue-50 text-blue-600 border-r-2 border-blue-600 min-w-0">
+                        <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>
+                        </svg>
+                        <span class="ml-3 text-truncate text-sm font-medium sidebar-text" title="工作台">工作台</span>
+                    </div>
+                    
+                    <div class="flex items-center p-3 rounded-lg text-gray-600 hover:bg-gray-50 min-w-0">
+                        <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                        </svg>
+                        <span class="ml-3 text-truncate text-sm font-medium sidebar-text" title="政策设计">政策设计</span>
+                    </div>
+                    
+                    <div class="flex items-center p-3 rounded-lg text-gray-600 hover:bg-gray-50 min-w-0">
+                        <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+                        </svg>
+                        <span class="ml-3 text-truncate text-sm font-medium sidebar-text" title="市场运营">市场运营</span>
+                    </div>
+                    
+                    <div class="flex items-center p-3 rounded-lg text-gray-600 hover:bg-gray-50 min-w-0">
+                        <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4m0 0L7 13m0 0l-2.5 5M7 13l2.5 5m6-5v6a2 2 0 01-2 2H9a2 2 0 01-2-2v-6m8 0V9a2 2 0 00-2-2H9a2 2 0 00-2 2v4.01"></path>
+                        </svg>
+                        <span class="ml-3 text-truncate text-sm font-medium sidebar-text" title="内容商务">内容商务</span>
+                    </div>
+                    
+                    <div class="flex items-center p-3 rounded-lg text-gray-600 hover:bg-gray-50 min-w-0">
+                        <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                        </svg>
+                        <span class="ml-3 text-truncate text-sm font-medium sidebar-text" title="风险控制">风险控制</span>
+                    </div>
+                    
+                    <div class="flex items-center p-3 rounded-lg text-gray-600 hover:bg-gray-50 min-w-0">
+                        <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1"></path>
+                        </svg>
+                        <span class="ml-3 text-truncate text-sm font-medium sidebar-text" title="财务结算">财务结算</span>
+                    </div>
+                    
+                    <div class="flex items-center p-3 rounded-lg text-gray-600 hover:bg-gray-50 min-w-0">
+                        <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                        </svg>
+                        <span class="ml-3 text-truncate text-sm font-medium sidebar-text" title="战略决策">战略决策</span>
+                    </div>
+                    
+                    <div class="flex items-center p-3 rounded-lg text-gray-600 hover:bg-gray-50 min-w-0">
+                        <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        </svg>
+                        <span class="ml-3 text-truncate text-sm font-medium sidebar-text" title="系统管理">系统管理</span>
+                    </div>
+                </nav>
+            </div>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="flex-1 flex flex-col">
+            <header class="bg-white shadow-sm border-b">
+                <div class="flex items-center justify-between p-4">
+                    <h2 class="text-lg font-semibold text-gray-800">响应式布局测试</h2>
+                    <div class="flex items-center space-x-4">
+                        <div class="text-sm text-gray-600">
+                            当前宽度: <span id="width-display" class="font-mono">-</span>px
+                        </div>
+                        <button class="p-2 rounded-lg hover:bg-gray-100 relative">
+                            <svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-5 5-5-5h5zm0 0V3"></path>
+                            </svg>
+                            <span class="absolute -top-1 -right-1 w-3 h-3 bg-red-500 rounded-full"></span>
+                        </button>
+                        <div class="flex items-center space-x-2">
+                            <div class="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center">
+                                <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                                </svg>
+                            </div>
+                            <span class="text-sm text-gray-700">管理员</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+            
+            <main class="flex-1 p-6 bg-gray-50">
+                <div class="bg-white rounded-lg shadow p-6">
+                    <h3 class="text-lg font-semibold mb-4">响应式设计测试面板</h3>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
+                        <div class="p-4 bg-green-50 rounded-lg border border-green-200">
+                            <h4 class="font-medium text-green-800 mb-2">✅ 桌面端 (≥1024px)</h4>
+                            <p class="text-sm text-green-700">侧边栏完全展开，所有菜单项清晰可见</p>
+                        </div>
+                        
+                        <div class="p-4 bg-yellow-50 rounded-lg border border-yellow-200">
+                            <h4 class="font-medium text-yellow-800 mb-2">⚠️ 平板端 (768px-1023px)</h4>
+                            <p class="text-sm text-yellow-700">侧边栏可折叠，菜单文本截断显示</p>
+                        </div>
+                        
+                        <div class="p-4 bg-red-50 rounded-lg border border-red-200">
+                            <h4 class="font-medium text-red-800 mb-2">📱 手机端 (<768px)</h4>
+                            <p class="text-sm text-red-700">侧边栏默认折叠，仅显示图标</p>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <div class="p-4 bg-blue-50 rounded-lg">
+                            <h4 class="font-medium text-blue-800 mb-2">布局优化特性：</h4>
+                            <ul class="text-sm text-blue-700 space-y-1">
+                                <li>• <strong>flex-shrink-0:</strong> 防止侧边栏被压缩</li>
+                                <li>• <strong>truncate:</strong> 文本溢出时显示省略号</li>
+                                <li>• <strong>min-w-0:</strong> 允许子元素正确截断</li>
+                                <li>• <strong>title属性:</strong> 鼠标悬停显示完整文本</li>
+                                <li>• <strong>响应式过渡:</strong> 平滑的展开/折叠动画</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="p-4 bg-gray-50 rounded-lg">
+                            <h4 class="font-medium text-gray-800 mb-2">操作测试：</h4>
+                            <div class="flex flex-wrap gap-2">
+                                <button onclick="setViewport(320, 568)" class="px-3 py-1 bg-gray-200 text-gray-700 rounded text-sm hover:bg-gray-300">iPhone SE</button>
+                                <button onclick="setViewport(768, 1024)" class="px-3 py-1 bg-gray-200 text-gray-700 rounded text-sm hover:bg-gray-300">iPad</button>
+                                <button onclick="setViewport(1024, 768)" class="px-3 py-1 bg-gray-200 text-gray-700 rounded text-sm hover:bg-gray-300">iPad横屏</button>
+                                <button onclick="setViewport(1920, 1080)" class="px-3 py-1 bg-gray-200 text-gray-700 rounded text-sm hover:bg-gray-300">桌面端</button>
+                                <button onclick="toggleSidebar()" class="px-3 py-1 bg-blue-200 text-blue-700 rounded text-sm hover:bg-blue-300">切换侧边栏</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        let sidebarOpen = true;
+        
+        function toggleSidebar() {
+            sidebarOpen = !sidebarOpen;
+            const sidebar = document.getElementById('sidebar');
+            const title = document.getElementById('sidebar-title');
+            const texts = document.querySelectorAll('.sidebar-text');
+            
+            if (sidebarOpen) {
+                sidebar.classList.remove('w-16');
+                sidebar.classList.add('w-64');
+                title.style.display = 'block';
+                texts.forEach(text => text.style.display = 'block');
+            } else {
+                sidebar.classList.remove('w-64');
+                sidebar.classList.add('w-16');
+                title.style.display = 'none';
+                texts.forEach(text => text.style.display = 'none');
+            }
+        }
+        
+        function updateWidth() {
+            document.getElementById('width-display').textContent = window.innerWidth;
+        }
+        
+        function setViewport(width, height) {
+            window.resizeTo(width, height);
+            updateWidth();
+        }
+        
+        // Update width on resize
+        window.addEventListener('resize', updateWidth);
+        updateWidth();
+        
+        // Auto-collapse on small screens
+        if (window.innerWidth < 768) {
+            toggleSidebar();
+        }
+    </script>
+</body>
+</html>
